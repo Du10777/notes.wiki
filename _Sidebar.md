@@ -1,1 +1,1 @@
-This is custom sidebar
+[Home](https://github.com/Du10777/notes/wiki)
