@@ -24,11 +24,13 @@ _**2.0.**_ Сначала пару слов про WIM\ESD форматы
 Для примера: Если 17.5 Гб VDI алгоритмом LZX сжимается в 7 Гб. А алгоритмом LZMS в 5 Гб. Как это влияет на скорость установки - не сравнивал  
 Формат WIM/ESD может хранить несколько образов Windows (например, разные редакции). При чем, его сжатие устроено по так, что один большой системный файл (в двух образах) не будет 2 раза занимать место в WIM файле, а будет использован только 1 раз  
 При этом, у каждого образа будет свой индекс. По умолчанию, индекс _1_  
-_**2.1.**_ Создаем Install.(WIM\ESD)  
-`dism /Capture-Image /CaptureDir:S:\ /ImageFile:C:\install.esd /Name:"My Custom Windows 10 22H2 x64 (EN)" /Compress:recovery`  
+_**2.1.**_ Создаем Install.****WIM****  
+DISM не умеет сразу сжимать в LZMS. Поэтому, сначала будем паковать без сжатия (что бы не грузить проц), а потом перепаковывать в LZMS  
+`dism /Capture-Image /CaptureDir:S:\ /ImageFile:C:\install.wim /Name:"My Custom Windows 10 22H2 x64 (EN)" /Compress:none`  
+`dism /Export-Image /SourceImageFile:C:\install.wim /SourceIndex:1 /DestinationImageFile:C:\install.esd /Compress:recovery`  
 _**2.2.**_ Дополнительные возможности:  
 _**2.2.1.**_ Если хотим добавить еще один образ в Install.ESD - делаем так  
-`dism /Capture-Image /CaptureDir:T:\ /ImageFile:C:\install.esd /Compress:recovery`  
+`dism /Capture-Image /CaptureDir:T:\ /ImageFile:C:\install.esd /Compress:none`  
 _**2.2.2.**_ Если хотим посмотреть что есть в install.(WIM\ESD) файле  
 `dism /Get-WimInfo /WimFile:C:\install.esd`  
 _**2.2.3.**_ Если хотим смонтировать конкретный индекс (образ) из install.(WIM\ESD) с целью чтения\изменения  
