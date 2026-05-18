@@ -1,5 +1,5 @@
 [3X-UI](https://github.com/MHSanaei/3x-ui) - это популярная веб-админка, обертка над софтом позволяющим поднимать VPN соединения по протоколам:  
-- VMESS
+- [VMESS](https://github.com/Du10777/notes/wiki/VMESS) - не похож на HTTPS
 - VLESS
 - Trojan
 - ShadowSocks
