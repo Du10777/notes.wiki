@@ -1,10 +1,10 @@
 [3X-UI](https://github.com/MHSanaei/3x-ui) - это популярная веб-админка, обертка над софтом позволяющим поднимать VPN соединения по протоколам:  
 - [VMESS](https://github.com/Du10777/notes/wiki/VMESS) - не похож на HTTPS
 - [VLESS](https://github.com/Du10777/notes/wiki/VLESS)
-- Trojan
-- ShadowSocks
+- Trojan - умеет TCP+TLS
+- ShadowSocks - умеет TCP+TLS (нужны плагины)
+- Hysteria - QUICK
 - WireGuard
-- Hysteria
 - mixed
 - HTTP
 - Tunnel
